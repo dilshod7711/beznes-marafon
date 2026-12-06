@@ -96,7 +96,7 @@ export default function Home({ onOpen }) {
         <div className="wrap hero-grid">
           <div className="hero-text">
             <p className="eyebrow">Biznes psixologiya · 42 kunlik dastur</p>
-            <h1>42 kunda biznes daromadini <em>2 barobar</em> oshiramiz</h1>
+            <h1 className="hero-title"><span>42 kunda</span> <span>daromadni</span> <em>2 barobar</em> <span>oshiring</span></h1>
             <p className="hero-sub">Ekspert bilan faqat 1ga1. Ortiqcha vazifalarsiz, miyadagi pul balansi orqali.</p>
             <div className="hero-cta">
               <OpenBtn onOpen={onOpen} btnRef={heroBtn} id="heroBtn" />

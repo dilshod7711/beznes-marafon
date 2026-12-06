@@ -38,7 +38,8 @@ module.exports = async function handler(req, res) {
   const fits = turnover !== TURNOVER[0];
 
   const text = [
-    fits ? '🔔 Yangi ariza: filtrdan o‘tdi ✅' : '🔔 Yangi ariza: aylanma 30 mln dan kam ❌',
+    '🔔 Yangi lead keldi!',
+    fits ? 'Filtrdan o‘tdi ✅' : 'Aylanma 30 mln dan kam ❌',
     '',
     'Ism: ' + name,
     'Telefon: ' + phone,
