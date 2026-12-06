@@ -203,3 +203,30 @@ footer { padding: 18px 0 100px; text-align: center; color: var(--on-char-2); bac
   .results { grid-auto-columns: calc((100% - 30px) / 4); padding-inline: max(32px, calc((100vw - 1100px) / 2 + 32px)); scroll-padding-inline: max(32px, calc((100vw - 1100px) / 2 + 32px)); }
   .bar .btn { max-width: 380px; margin-inline: auto; }
 }
+
+/* O'z video pleyerimiz (YouTube tugmalari ko'rinmaydi) */
+.vp { border-radius: 12px; isolation: isolate; box-shadow: 0 0 0 1px rgba(217, 182, 124, .18); transition: box-shadow .35s var(--ease); }
+.vp.is-playing { box-shadow: 0 0 0 2px var(--gold), 0 14px 34px rgba(0, 0, 0, .5); }
+.yt-host { position: absolute; left: 0; right: 0; top: -70px; bottom: -70px; pointer-events: none; }
+.vp .vp-thumb { z-index: 1; transition: opacity .35s, transform .7s var(--ease); }
+.vp.is-playing .vp-thumb { opacity: 0; }
+@media (hover: hover) { .vp:not(.is-playing):hover .vp-thumb { transform: scale(1.04); } }
+.vp .res-play { z-index: 2; background: linear-gradient(to top, rgba(0, 0, 0, .6), transparent 40%), linear-gradient(to bottom, rgba(0, 0, 0, .25), transparent 25%); transition: background .3s; }
+.vp.is-playing .res-play { background: none; }
+.vp .res-play span { width: 58px; height: 58px; box-shadow: 0 0 0 8px rgba(217, 182, 124, .22), 0 8px 24px rgba(0, 0, 0, .4); transition: opacity .25s, transform .3s var(--ease); }
+.vp .res-play .i { width: 22px; height: 22px; }
+.vp .res-play .spin { display: block; width: 22px; height: 22px; }
+.vp.is-playing .res-play span { opacity: 0; transform: scale(.7); }
+.motion .vp:not(.is-started) .res-play span { animation: ring 2.4s var(--ease) infinite; }
+@keyframes ring { 0%, 100% { box-shadow: 0 0 0 8px rgba(217, 182, 124, .22), 0 8px 24px rgba(0, 0, 0, .4); } 50% { box-shadow: 0 0 0 14px rgba(217, 182, 124, .08), 0 8px 24px rgba(0, 0, 0, .4); } }
+.yt-bar { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; display: flex; align-items: center; gap: 0; padding: 0 2px 2px 12px; }
+.yt-track { flex: 1; display: flex; align-items: center; height: 32px; padding: 0; border: 0; background: none; cursor: pointer; }
+.vp:not(.is-started) .yt-track { visibility: hidden; }
+.yt-track span { display: block; width: 100%; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, .28); overflow: hidden; }
+.yt-track b { display: block; height: 100%; border-radius: 2px; background: var(--gold); transition: width .25s linear; }
+.yt-btn { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: none; color: #fff; cursor: pointer; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .6)); }
+.yt-btn .i { width: 19px; height: 19px; }
+.res-video.full { position: fixed; inset: 0; z-index: 50; aspect-ratio: auto; border-radius: 0; background: #000; box-shadow: none; }
+.res-video.full .vp-thumb { object-fit: contain; }
+.res-video.full .yt-bar { padding: 0 12px calc(8px + env(safe-area-inset-bottom)) 20px; }
+.results { padding-top: 4px; padding-bottom: 20px; margin-top: 18px; }
