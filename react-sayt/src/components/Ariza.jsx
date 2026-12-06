@@ -25,7 +25,7 @@ export default function Ariza({ onBack, onSent }) {
   const [done, setDone] = useState(false);
   const refs = { name: useRef(null), phone: useRef(null), biz: useRef(null) };
 
-  const clearBad = (key) => setBad((b) => ({ ...b, [key]: false }));
+  const clearBad = (key) => { setBad((b) => ({ ...b, [key]: false })); setNote(''); };
 
   const onPhone = (e) => {
     let d = e.target.value.replace(/\D/g, '');
